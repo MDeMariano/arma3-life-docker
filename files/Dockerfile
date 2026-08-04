@@ -2,7 +2,7 @@ FROM debian:bookworm-slim
 
 # Instalamos dependencias y ultimas actualizaciones.
 RUN dpkg --add-architecture i386
-RUN apt-get update && apt install curl libtbbmalloc2 libtbb2:i386 net-tools tar vim ca-certificates lib32gcc-s1 -y
+RUN apt-get update && apt install curl libtbbmalloc2 net-tools tar vim ca-certificates lib32gcc-s1 -y
 
 # Generamos el usuario steam y su home.
 RUN useradd -m steam
