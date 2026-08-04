@@ -1,0 +1,23 @@
+# Normaliza los finales de línea
+* text=auto
+ 
+# Scripts siempre en LF (si no, fallan en el contenedor)
+*.sh    text eol=lf
+start                text eol=lf
+stop                 text eol=lf
+entrypoint.sh        text eol=lf
+automatic_restart.sh text eol=lf
+ 
+# Configs en LF
+Dockerfile   text eol=lf
+*.cfg        text eol=lf
+*.ini        text eol=lf
+*.yml        text eol=lf
+*.yaml       text eol=lf
+ 
+# Binarios de Arma (que Git no los toque)
+*.paa    binary
+*.pbo    binary
+*.bikey  binary
+*.p3d    binary
+ 

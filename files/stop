@@ -1,0 +1,17 @@
+#!/bin/bash
+
+PIDFILE=/tmp/arma.pid
+if [ -f "$PIDFILE" ]; then
+	PID=$(cat "$PIDFILE")
+	kill $PID;
+	for i in $(seq 1 15); do
+		kill -0 $PID 2>/dev/null || break   # si ya murió, sal
+		sleep 1;
+	done
+	if kill -0 $PID 2>/dev/null; then
+		kill -9 $PID;
+	fi
+	rm -f "$PIDFILE"
+	echo "Servidor parado.";
+fi
+exit;

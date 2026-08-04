@@ -1,0 +1,12 @@
+#!/bin/bash
+
+PIDFILE=/tmp/arma.pid
+
+if [ -f "$PIDFILE" ]; then
+	if kill -0 $(cat "$PIDFILE") 2>/dev/null; then
+		echo "El proceso está ya corriendo";
+		exit;
+	fi
+fi
+
+/home/steam/arma3/automatic_restart.sh

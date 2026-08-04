@@ -1,0 +1,41 @@
+services:
+  arma3:
+    build:
+      context: ./files
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    init: true # Esto es para el guardian con PID 1 y que pueda ejecutar el servidor con docker exec start y pararlo con docker exec stop
+    depends_on:
+      mariadb:
+        condition: service_healthy # Arma espera a que la BD este lista antes de arrancar
+    ports:
+      - "2302:2302/udp"
+      - "2303:2303/udp"
+      - "2304:2304/udp"
+      - "2305:2305/udp"
+      - "2306:2306/udp"
+    volumes:
+      - ./files/arma3:/home/steam/arma3
+      - ./files/configs:/home/steam/arma3/configs
+      - ./files/mpmissions:/home/steam/arma3/mpmissions
+      - ./files/steam:/home/steam/.steam
+      - ./files/steam-share:/home/steam/.local/share/Steam
+
+  mariadb:
+    image: mariadb:lts
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./mariadb:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,22 @@
+# Credenciales - NUNCA subir
+.env
+files/arma3/extdb3-conf.ini
+ 
+# Sesión de Steam
+files/steam/
+files/steam-share/
+ 
+# Base de datos
+mariadb/
+ 
+# Servidor de Arma (lo descarga SteamCMD solo)
+# Ignora todo lo de dentro menos tus ficheros de ejemplo
+files/arma3/*
+!files/arma3/automatic_restart_example.sh
+!files/arma3/server.cfg
+ 
+# Mods
+files/arma3/@*
+ 
+# Logs
+files/arma3/logs/
