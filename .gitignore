@@ -14,6 +14,11 @@ mariadb/
 files/arma3/*
 !files/arma3/automatic_restart_example.sh
 !files/arma3/server.cfg
+!files/arma3/extdb3-conf_example.ini
+!files/arma3/beserver_x64_example.cfg
+ 
+# Misiones
+files/mpmissions/
  
 # Mods
 files/arma3/@*

@@ -1,5 +1,6 @@
 services:
   arma3:
+    container_name: arma3
     build:
       context: ./files
       dockerfile: Dockerfile

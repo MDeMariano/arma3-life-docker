@@ -19,6 +19,6 @@ fi
 
 echo "Iniciando servidor de Arma 3"
 cd $DIRECTORIO_A3SERVER
-./arma3server_x64 -name=server -bepath=battleye -config=server.cfg -mod="@extDB3;@life_server" -servermod="@extDB3" -autoinit >> log.rpt 2>&1 &
+./arma3server_x64 -name=server -bepath=battleye -profiles=profiles -config=server.cfg -mod="@extDB3;@life_server" -servermod="@extDB3" -autoinit >> log.rpt 2>&1 &
 
 echo $! > /tmp/arma.pid

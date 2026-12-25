@@ -28,9 +28,10 @@ arma3-life-docker/
     ├── arma3/                 ← the server is installed here
     │   ├── automatic_restart.sh   ← renamed from the _example file
     │   ├── server.cfg
-    │   ├── @extDB3/            ← mod (lowercase)
-    │   ├── @life_server/      ← mod (lowercase)
-    │   └── extdb3-conf.ini
+    │   ├── @extDB3/           ← mod (with its extdb3-conf.ini inside)
+    │   ├── @life_server/      ← mod
+    │   ├── extdb3-conf_example.ini  ← DB connection template
+    │   └── beserver_x64_example.cfg ← BattlEye (RCon) template
     ├── configs/
     ├── mpmissions/            ← your mission goes here (e.g. HydraLife.Altis)
     ├── steam/                 ← cached Steam session
@@ -124,11 +125,17 @@ Inside is the `arma3server_x64` launch line, where you define the mission, mods,
 
 ### Mods (extDB3 + life_server)
 
-- Place the mods inside `files/arma3/`, with **lowercase** names (`@extdb3`, `@life_server`), or the server won't start on Linux.
+- Place the mods inside `files/arma3/`, with names **exactly matching** those in `automatic_restart.sh` (`@extDB3`, `@life_server`): Linux is case-sensitive.
 - Copy each mod's `.bikey` files into the `keys/` folder.
 - Place your mission in `files/mpmissions/` (for example `HydraLife.Altis`).
 
 ### Connecting extDB3 to the database
+
+Copy the template into the mod and fill in your details:
+
+```bash
+cp files/arma3/extdb3-conf_example.ini files/arma3/@extDB3/extdb3-conf.ini
+```
 
 In `extdb3-conf.ini`, the IP is **not** `127.0.0.1`, but the name of the database service:
 
@@ -141,6 +148,18 @@ Database = altislife
 ```
 
 Since Arma and MariaDB are in the same `docker-compose.yml`, they see each other by name. The username, password, and database must match those in the `.env`.
+
+### BattlEye and RCon (optional)
+
+Once the server has been downloaded, copy the template and set `RConPassword` to a long password without spaces:
+
+```bash
+cp files/arma3/beserver_x64_example.cfg files/arma3/battleye/beserver_x64.cfg
+```
+
+Then set `BattlEye = 1;` in `server.cfg`. In the template, RCon listens on port 2305/UDP, which `docker-compose.yml` already publishes.
+
+> BattlEye generates `beserver_x64_active_*.cfg` copies. If you change the configuration and it is not applied, stop the server and delete those copies.
 
 ### Difficulty (third person, tags, etc.)
 
